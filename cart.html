@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Your Cart</title>
+  <style>
+    body {
+      background-color: #f0faff;
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .cart {
+      background: white;
+      max-width: 800px;
+      margin: 0 auto 20px auto;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f9f9f9;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+    }
+
+    .cart-item p {
+      margin: 0;
+    }
+
+    .remove-btn {
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background-color: #e60000;
+    }
+
+    .suggestions {
+      background: #fffdf0;
+      max-width: 800px;
+      margin: 0 auto 30px auto;
+      padding: 20px;
+      border: 2px dashed #ffa500;
+      border-radius: 8px;
+    }
+
+    .suggestion-item {
+      margin: 10px 0;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      background-color: #e6f7ff;
+      border-radius: 8px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .continue-btn {
+      background-color: #0077cc;
+      color: white;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .continue-btn:hover {
+      background-color: #005fa3;
+    }
+
+    .payment {
+      background: #e8fff0;
+      border: 2px solid #3cba54;
+      border-radius: 10px;
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .payment select,
+    .payment button {
+      padding: 10px 15px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+    }
+
+    .payment button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .payment button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Your Cart</h2>
+
+  <div class="cart" id="cart"></div>
+
+  <div class="suggestions" id="suggestions">
+    <h3>You might also like:</h3>
+    <!-- Suggestions will appear here -->
+  </div>
+
+  <div class="payment" id="payment-section" style="display:none;">
+    <h3>Choose Payment Method</h3>
+    <select id="payment-method">
+      <option>Credit Card</option>
+      <option>Debit Card</option>
+      <option>UPI</option>
+      <option>Cash on Delivery</option>
+    </select>
+    <br>
+    <button onclick="proceedToPayment()">Proceed to Payment</button>
+  </div>
+
+  <div class="footer">
+    <p>Thank you for shopping with <strong>Noble Attire</strong>! We hope you found what you were looking for.</p>
+    <button onclick="window.location.href='index.html'" class="continue-btn">Continue Shopping</button>
+  </div>
+
+  <script>
+    const cartContainer = document.getElementById('cart');
+    const suggestionsDiv = document.getElementById('suggestions');
+    const paymentSection = document.getElementById('payment-section');
+
+    const suggestionsList = [
+      { name: "Classic Watch", price: 2499 },
+      { name: "Leather Wallet", price: 1199 },
+      { name: "Sunglasses", price: 1799 },
+      { name: "Formal Shoes", price: 3999 },
+      { name: "Casual Shirt", price: 1399 },
+      { name: "Denim Jeans", price: 2099 },
+      { name: "Luxury Belt", price: 1899 }
+    ];
+
+    let cart = [];
+
+    if (localStorage.getItem('cartItems')) {
+      cart = JSON.parse(localStorage.getItem('cartItems'));
+    }
+
+    renderCart();
+    renderSuggestions();
+
+    function renderCart() {
+      cartContainer.innerHTML = '';
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+        paymentSection.style.display = "none";
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price;
+        const cartItem = document.createElement('div');
+        cartItem.className = 'cart-item';
+        cartItem.innerHTML = `
+          <p><strong>${item.name}</strong><br>₹${item.price}</p>
+          <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+        `;
+        cartContainer.appendChild(cartItem);
+      });
+
+      const totalDiv = document.createElement('div');
+      totalDiv.innerHTML = `<h3>Total: ₹${total}</h3>`;
+      cartContainer.appendChild(totalDiv);
+
+      paymentSection.style.display = "block"; // Show payment section
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('cartItems', JSON.stringify(cart));
+      renderCart();
+      renderSuggestions();
+    }
+
+    function renderSuggestions() {
+      const cartNames = cart.map(item => item.name.toLowerCase());
+      const avgPrice = cart.length > 0
+        ? cart.reduce((sum, item) => sum + item.price, 0) / cart.length
+        : 2000;
+
+      const filtered = suggestionsList.filter(item =>
+        !cartNames.includes(item.name.toLowerCase()) &&
+        Math.abs(item.price - avgPrice) <= 3000
+      );
+
+      const finalSuggestions = filtered.length >= 3
+        ? filtered.slice(0, 3)
+        : suggestionsList.filter(item =>
+          !cartNames.includes(item.name.toLowerCase())
+        ).slice(0, 3);
+
+      suggestionsDiv.innerHTML = "<h3>You might also like:</h3>";
+
+      if (finalSuggestions.length === 0) {
+        suggestionsDiv.innerHTML += "<p>No suggestions available.</p>";
+        return;
+      }
+
+      finalSuggestions.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'suggestion-item';
+        div.innerHTML = `<p><strong>${item.name}</strong> - ₹${item.price}</p>`;
+        suggestionsDiv.appendChild(div);
+      });
+    }
+
+    function proceedToPayment() {
+      const method = document.getElementById("payment-method").value;
+      alert(`You selected: ${method}\nRedirecting to payment gateway...`);
+
+      localStorage.removeItem("cartItems");
+      window.location.href = "thankyou.html";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,276 @@
+<html lang="en">
+<head>
+    <title>Product Showcase</title>
+    <style>
+        body {
+            background-color: #f0faff;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #2d2d2d;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .products {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            width: 90%;
+        }
+
+        .product {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #555;
+            transform: scale(1.05);
+        }
+
+        footer {
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            padding: 10px 0;
+            background-color: #333;
+            color:darkgray;
+        }
+
+        footer h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        h1 button {
+            padding: 15px 30px;
+            font-size: 20px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        h1 button:hover {
+            background-color: #555;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>VERSACE ACCESSORIES</h2>
+    </header>
+    
+    <div class="products">
+        <div class="product">
+            <h3>WristWatch</h3>
+            <img src="ver-watch.jpg" alt="WristWatch">
+            <p>Price: ₹19,99,999</p>
+            <button onclick="addToCart('WristWatch', 19999999)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>Bracelet</h3>
+            <img src="ver-bra.jpg" alt="Bracelet">
+            <p>Price: ₹29,69,999</p>
+            <button onclick="addToCart('Bracelet', 29699999)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>Belt</h3>
+            <img src="ver-belt.jpg" alt="Belt">
+            <p>Price: ₹20,99,999</p>
+            <button onclick="addToCart('Belt', 20999999)">Add to Cart</button>
+        </div>
+        
+        <div class="product">
+            <h3>Ear-Rings</h3>
+            <img src="ver-ear.jpg" alt="Ear-Rings">
+            <p>Price: ₹17,39,999</p>
+            <button onclick="addToCart('Ear-Rings', 17399999)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>Perfume</h3>
+            <img src="ver-per.jpg" alt="Perfume">
+            <p>Price: ₹10,28,999</p>
+            <button onclick="addToCart('Perfume', 10289999)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>Shades</h3>
+            <img src="ver-glares.jpg" alt="Shades">
+            <p>Price: ₹69,69,696</p>
+            <button onclick="addToCart('Shades', 6969696)">Add to Cart</button>
+        </div>
+   </div>
+
+    <h1><button onclick="goToCart()">Go to Cart</button></h1>
+
+    <footer>
+        <h3>Special Offers</h3>
+        <p>Sign up today and get 10% off your first order!</p>
+    </footer>
+
+    <script>
+     function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+      cart.push({ name, price });
+      localStorage.setItem('cartItems', JSON.stringify(cart));
+      
+      // Show message
+      const msg = `"${name}" added to cart.\n\nDo you want to go to the cart now?`;
+      if (confirm(msg)) {
+        window.location.href = "cart.html";
+      } else {
+        document.getElementById("message").innerText = `${name} was added to cart.`;
+      }
+    }
+    </script>
+    
+    <!-- Chat widget -->
+    <style>
+    /* Simple chat widget styles */
+    #chat-toggle { position: fixed; right: 20px; bottom: 20px; z-index: 1000; }
+    #chat-box { position: fixed; right: 20px; bottom: 80px; width: 320px; max-height: 420px; background: white; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.2); overflow: hidden; display: none; flex-direction: column; z-index: 1000; }
+    #chat-header { background: #333; color: white; padding: 10px; font-weight: bold; }
+    #chat-messages { padding: 10px; flex: 1; overflow-y: auto; font-size: 14px; }
+    .chat-msg { margin-bottom: 10px; }
+    .chat-msg.bot { color: #111; }
+    .chat-msg.user { text-align: right; color: #055; }
+    #chat-input { display: flex; padding: 8px; border-top: 1px solid #eee; }
+    #chat-input input { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+    #chat-input button { margin-left: 8px; padding: 8px 12px; background: #333; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+
+    <div id="chat-toggle">
+        <button onclick="toggleChat()">Chat</button>
+    </div>
+
+    <div id="chat-box" aria-hidden="true">
+        <div id="chat-header">NobleBot</div>
+        <div id="chat-messages" role="log" aria-live="polite"></div>
+        <div id="chat-input">
+            <input id="chat-text" placeholder="Ask me about products or offers..." />
+            <button onclick="sendChat()">Send</button>
+        </div>
+    </div>
+
+    <script>
+    // Chat client: tries server /chat; falls back to small local responder
+    function toggleChat() {
+        const box = document.getElementById('chat-box');
+        box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+        box.setAttribute('aria-hidden', box.style.display === 'none');
+    }
+
+    function appendMsg(text, who = 'bot') {
+        const wrap = document.createElement('div');
+        wrap.className = 'chat-msg ' + who;
+        wrap.textContent = text;
+        const el = document.getElementById('chat-messages');
+        el.appendChild(wrap);
+        el.scrollTop = el.scrollHeight;
+    }
+
+    async function sendChat() {
+        const input = document.getElementById('chat-text');
+        const txt = input.value.trim();
+        if (!txt) return;
+        appendMsg(txt, 'user');
+        input.value = '';
+
+        // Try server first
+        try {
+            const resp = await fetch('http://localhost:6606/chat', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: txt })
+            });
+            if (resp.ok) {
+                const data = await resp.json();
+                appendMsg(data.reply || 'No reply');
+                return;
+            }
+        } catch (e) {
+            // server not available; fall back
+            // console.warn('Server chat not reachable, using local fallback', e);
+        }
+
+        // Local fallback rules (same as server minimal set)
+        const t = txt.toLowerCase();
+        if (/hello|hi|hey/.test(t)) appendMsg("Hello! I'm NobleBot. I can answer simple store questions.");
+        else if (/price|cost|how much|rate/.test(t)) appendMsg('Prices vary by product. On product pages you can click Add to Cart to see the price. Which product?');
+        else if (/cart|add to cart|my cart/.test(t)) appendMsg('Your cart is stored in your browser. Open cart.html to view it.');
+        else if (/offer|discount|sale/.test(t)) appendMsg('We offer 10% off for new signups.');
+        else appendMsg("I didn't understand that. Try asking about prices, cart, or offers.");
+    }
+
+    // Keyboard enter support
+    document.getElementById('chat-text').addEventListener('keydown', function(e){ if (e.key === 'Enter') sendChat(); });
+
+    // Greet when opened
+    document.getElementById('chat-toggle').addEventListener('click', function(){ setTimeout(()=> appendMsg('Hi! Ask me anything about this store.'), 300); });
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,174 @@
+<html lang="en">
+<head>
+    <title>Product Showcase</title>
+    <style>
+        body {
+            background-color: #f0faff;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #2d2d2d;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .products {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            width: 90%;
+        }
+
+        .product {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #555;
+            transform: scale(1.05);
+        }
+
+        footer {
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            padding: 10px 0;
+            background-color: #333;
+            color:darkgray;
+        }
+
+        footer h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        h1 button {
+            padding: 15px 30px;
+            font-size: 20px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        h1 button:hover {
+            background-color: #555;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    
+    <div class="products">
+        <div class="product">
+            <h3>Belt</h3>
+            <img src="GUCCI-Belt.jpg" alt="Belt">
+            <p>Price:₹59,999</p>
+            <button onclick="addToCart('Belt', 59999)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>BELT</h3>
+            <img src="Lv-belt.jpg" alt=" G-Bag">
+            <p>Price: ₹1,99,999</p>
+            <button onclick="addToCart('Belt',199999)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>Belt</h3>
+            <img src="ver-belt.jpg" alt="Belt">
+            <p>Price: ₹20,99,999</p>
+            <button onclick="addToCart('Belt', 20999999)">Add to Cart</button>
+        </div>
+        
+   </div>
+
+    <h1><button onclick="goToCart()">Go to Cart</button></h1>
+
+    <footer>
+        <h3>Special Offers</h3>
+        <p>Sign up today and get 10% off your first order!</p>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function addToCart(productName, price) {
+            cart.push({ name: productName, price: price });
+            alert(${productName} has been added to your cart!);
+        }
+
+        function goToCart() {
+            if (cart.length > 0) {
+                localStorage.setItem('cart', JSON.stringify(cart));
+                window.location.href = "cart.html";
+            } else {
+                alert("Your cart is empty!");
+            }
+        }
+    </script>
+</body>
+</html>

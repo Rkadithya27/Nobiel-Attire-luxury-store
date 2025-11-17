@@ -1,0 +1,195 @@
+<!-- Save this as login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Noble Attire</title>
+    <style>
+        body {
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-container {
+            background: rgba(255,255,255,0.95);
+            padding: 40px 32px 32px;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+            width: 370px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .login-container h2 {
+            margin-bottom: 18px;
+            color: #007BFF;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .login-container h2::before {
+            content: "\1F511";
+        }
+        .login-container form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .login-container input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #b3d1f3;
+            border-radius: 10px;
+            font-size: 17px;
+            background: #f7fbff;
+        }
+        .login-container input:focus {
+            border-color: #007BFF;
+            outline: none;
+        }
+        .login-container button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #007BFF 0%, #00c6ff 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .login-container button:hover {
+            background: linear-gradient(90deg, #0056b3 0%, #007BFF 100%);
+        }
+        .error-message {
+            color: #d32f2f;
+            background: #ffeaea;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 15px;
+            display: none;
+        }
+        .back-link {
+            margin-top: 18px;
+            color: #007BFF;
+            text-decoration: none;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2 id="formTitle">Login to Noble Attire</h2>
+        <div class="error-message" id="errorMsg"></div>
+
+        <form id="loginForm" onsubmit="return handleLogin(event)">
+            <input type="text" id="loginUsername" placeholder="Username" required autocomplete="username">
+            <input type="email" id="loginEmail" placeholder="Email" required autocomplete="email">
+            <input type="password" id="password" placeholder="Password" required autocomplete="current-password">
+            <button type="submit">Login</button>
+        </form>
+
+        <form id="signupForm" style="display:none;" onsubmit="return handleSignup(event)">
+            <input type="text" id="signupUsername" placeholder="Username" required autocomplete="username">
+            <input type="email" id="signupEmail" placeholder="Email" required autocomplete="email">
+            <input type="password" id="newPassword" placeholder="Password" required autocomplete="new-password">
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required autocomplete="new-password">
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <a href="#" id="toggleLink" class="back-link" onclick="toggleForms()">Don't have an account? Sign Up</a>
+    </div>
+
+    <script>
+        let isLogin = true;
+        function toggleForms() {
+            isLogin = !isLogin;
+            document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+            document.getElementById('signupForm').style.display = isLogin ? 'none' : 'block';
+            document.getElementById('formTitle').textContent = isLogin ? 'Login to Noble Attire' : 'Sign Up for Noble Attire';
+            document.getElementById('toggleLink').textContent = isLogin ? "Don't have an account? Sign Up" : "Already have an account? Login";
+            document.getElementById('errorMsg').style.display = 'none';
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            var username = document.getElementById('loginUsername').value.trim();
+            var email = document.getElementById('loginEmail').value.trim();
+            var password = document.getElementById('password').value;
+            var errorMsg = document.getElementById('errorMsg');
+
+            fetch('http://localhost:6606/LoginValidation', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, email, password })
+            })
+            .then(res => {
+                if (!res.ok) throw res;
+                return res.text();
+            })
+            .then(() => {
+                localStorage.setItem("loggedInUser", username);
+                window.location.href = "index.html"; 
+            })
+            .catch(async err => {
+                let msg = "Invalid username, email or password.";
+                if (err.text) {
+                    const data = await err.text();
+                    msg = data || msg;
+                }
+                errorMsg.textContent = msg;
+                errorMsg.style.display = "block";
+            });
+            return false;
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const username = document.getElementById('signupUsername').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (password !== confirmPassword) {
+                errorMsg.textContent = "Passwords do not match.";
+                errorMsg.style.display = "block";
+                return false;
+            }
+
+            fetch('http://localhost:6606/RegistrationValidation', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, email, psw: password, cpass: confirmPassword })
+            })
+            .then(res => {
+                if (!res.ok) throw res;
+                return res.text();
+            })
+            .then(() => {
+                alert("Signup successful! Please log in.");
+                toggleForms();
+            })
+            .catch(async err => {
+                let msg = "Signup failed.";
+                if (err.text) {
+                    const data = await err.text();
+                    msg = data || msg;
+                }
+                errorMsg.textContent = msg;
+                errorMsg.style.display = "block";
+            });
+            return false;
+        }
+    </script>
+</body>
+</html>
